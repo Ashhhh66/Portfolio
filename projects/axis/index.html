@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>AXIS · Ashh66</title>
+    <meta name="description" content="AXIS is a private, local-first personal management application for Windows. Phase 3 adds finances, subscriptions, a planner, and goals." />
+    <meta name="theme-color" content="#090909" />
+    <script>
+      try {
+        var pref = localStorage.getItem("ashh66-theme");
+        var theme = pref === "light" ? "light" : pref === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : "dark";
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "light" ? "#f4f2ec" : "#090909");
+      } catch (e) {}
+    </script>
+    <meta name="robots" content="index,follow" />
+    <meta property="og:title" content="AXIS · Ashh66" />
+    <meta property="og:description" content="Local-first personal management for Windows. Phase 3 is finances, subscriptions, a planner, and goals." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ashh66.dev/projects/axis/" />
+    <meta property="og:image" content="https://ashh66.dev/assets/projects/axis/overview-dark.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://ashh66.dev/projects/axis/" />
+    <link rel="icon" href="/assets/favicon.ico?v=6" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=6" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=6" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=6" />
+    <link rel="manifest" href="/assets/site.webmanifest" />
+    <link rel="stylesheet" href="/assets/site.css?v=8" />
+  </head>
+  <body>
+    <canvas class="field" id="field" aria-hidden="true"></canvas>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="word" href="/">Ashh66</a>
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="/#work" aria-current="page">Work</a>
+          <a href="/playground/">Playground</a>
+          <a href="/notes/" data-notes-link hidden>Notes</a>
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+        </nav>
+        <div class="nav-tools">
+          <button class="nav-kbd" type="button" data-open-palette aria-label="Open command palette">Ctrl K</button>
+          <button class="theme" type="button" data-theme-toggle aria-label="Switch to light theme"><span class="theme-orb" aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <div class="wrap">
+        <p class="kicker"><a href="/#work">Work</a> · Desktop</p>
+        <h1 class="page-title compact">AXIS</h1>
+        <p class="lede">A local-first personal management application for Windows. Phase 3 keeps finances, subscriptions, a planner, and goals on the machine.</p>
+        <p class="stack">Tauri · Rust · React · TypeScript · SQLite (SQLCipher) · Phase 3 · version 0.1.0 · Private</p>
+        <div class="gallery" data-gallery>
+          <button class="shot" type="button" data-src="/assets/projects/axis/overview-dark.png" data-alt="Earlier AXIS screenshot, dark theme. The recovery backup banner is visible. Finances, the planner, and goals say they are not in this picture.">
+            <img src="/assets/projects/axis/overview-dark.png" width="1216" height="839" alt="Earlier AXIS screenshot, dark theme. The recovery backup banner is visible. Finances, the planner, and goals say they are not in this picture." />
+          </button>
+          <div class="thumbs">
+            <button class="shot" type="button" data-src="/assets/projects/axis/overview-light.png" data-alt="AXIS overview in the light theme."><img src="/assets/projects/axis/overview-light.png" width="1216" height="839" alt="AXIS overview in the light theme." loading="lazy" /></button>
+            <button class="shot" type="button" data-src="/assets/projects/axis/settings.png" data-alt="AXIS settings: theme, UK date format, overview panel toggles, and recovery backup."><img src="/assets/projects/axis/settings.png" width="1216" height="839" alt="AXIS settings: theme, UK date format, overview panel toggles, and recovery backup." loading="lazy" /></button>
+            <button class="shot" type="button" data-src="/assets/projects/axis/persist.png" data-alt="AXIS overview after reopening. Recent activity records that settings were updated."><img src="/assets/projects/axis/persist.png" width="1216" height="839" alt="AXIS overview after reopening. Recent activity records that settings were updated." loading="lazy" /></button>
+            <button class="shot" type="button" data-src="/assets/projects/axis/unavailable.png" data-alt="The Finances screen states that the ledger is not in this version."><img src="/assets/projects/axis/unavailable.png" width="1216" height="839" alt="The Finances screen states that the ledger is not in this version." loading="lazy" /></button>
+          </div>
+        </div>
+        <div class="prose">
+          <h2>Overview</h2>
+          <p>AXIS is a private desktop application. The data directory is <code>%LOCALAPPDATA%\AXIS</code>. There is no public repository and no public download.</p>
+          <h2>The problem</h2>
+          <p>Personal records are easy to scatter across notes, spreadsheets, and accounts. AXIS keeps that information on one Windows machine. The shell and the encrypted store came first. Finances, subscriptions, the planner, and goals are now in the local build.</p>
+          <h2>Implemented in Phase 1</h2>
+          <ul>
+            <li>A Windows shell with overview and settings. The build shown here is version 0.1.0.</li>
+            <li>An encrypted SQLite database through SQLCipher. Its key is sealed with Windows DPAPI and is separate from the file-encryption key.</li>
+            <li>Encrypted file attachments. Each file has its own data key, wrapped by a separate file master key.</li>
+            <li>A recovery backup that asks for a passphrase. AXIS does not store that passphrase. A wrong passphrase or a damaged file does not replace the live database. If a restore is interrupted, the next launch puts the previous database back.</li>
+            <li>Overview panels for recent activity and quick actions: create a recovery backup, add an encrypted file, and open settings.</li>
+            <li>Settings for dark, light, and Windows appearance, a UK date format, and showing or hiding overview panels. Dragging those panels is not implemented.</li>
+            <li>A fixed set of Rust commands. The interface cannot send SQL. Logs refuse passphrase and key material.</li>
+            <li>No application-initiated network requests and no telemetry.</li>
+          </ul>
+          <h2>Finances and subscriptions</h2>
+          <p>Money is stored as integer pence, in GBP, with UK dates. Personal and business stay separate. A classified movement can move between them without being counted twice as income or spending. Credit cards are liabilities. Transactions are voided rather than deleted. Subscription payments are entered by hand, and the same renewal cannot be posted twice.</p>
+          <h2>Planner and goals</h2>
+          <p>Tasks, events, habits, and routines live in the planner. A repeating item is stored from its anchor, and generating the same window again does not duplicate it. Goals are short-term or long-term, with progress counted from completed milestones. Goals are not tied to money, habits, or tasks. The calendar has day, week, and month views. Reminders appear only while AXIS is open.</p>
+          <h2>Not in this version</h2>
+          <p>Garage, fitness, wishlist, projects, and documents are still listed and empty. The screenshots on this page are from an earlier build, so finances, the planner, and goals say they are unavailable there. A forgotten recovery passphrase cannot be reset. The same Windows user can still open the live database. Another Windows account cannot.</p>
+          <h2>Architecture</h2>
+          <p>The window is a Tauri application. React and TypeScript draw the interface and call a fixed set of Tauri commands. Rust opens the database, seals the key, and handles backup and restore. The interface receives the results of those commands rather than writing queries.</p>
+          <h2>Technical challenges</h2>
+          <ul>
+            <li>The live database unlocks with the Windows login, so a reinstall needs a separate passphrase backup. The overview says this directly.</li>
+            <li>Microsoft WebView2 draws the window and can open its own TLS connections. Those connections are not started by AXIS code, so the program is not completely isolated from the network.</li>
+            <li>A restore has to fail closed. A bad file must leave the current database in place, and an interrupted restore has to be repaired on the next launch.</li>
+          </ul>
+          <h2>What I learned</h2>
+          <p>The database key and the recovery passphrase solve different problems: one opens the app for this Windows user, and the other is what makes a copy restorable after a reinstall. Keeping SQL behind a fixed command list makes that boundary visible. The screenshots stay as the earlier shell, rather than pretending they show the modules that came later.</p>
+          <h2>Status</h2>
+          <p>Phase 3 is in use locally. The pictures above are an earlier version. There is no public build. An installer would be unsigned, so Windows SmartScreen would warn.</p>
+        </div>
+      </div>
+    </main>
+    <footer class="colophon">
+      <div class="colophon-id">
+        <a class="word" href="/">Ashh66</a>
+        <span>South Yorkshire, United Kingdom</span>
+      </div>
+      <nav class="colophon-links" aria-label="Elsewhere">
+        <a href="https://github.com/Ashhhh66" rel="noopener noreferrer" target="_blank">GitHub</a>
+        <button type="button" data-copy>Ashh66.dev@gmail.com</button>
+      </nav>
+      <p class="avail"><span class="dot" aria-hidden="true"></span> Open to remote opportunities</p>
+      <p><time class="clock tip" id="uk-clock" tabindex="0" data-tip="Europe/London, which covers South Yorkshire.">UK —</time></p>
+    </footer>
+    <script type="module" src="/assets/site.js?v=5"></script>
+  </body>
+</html>

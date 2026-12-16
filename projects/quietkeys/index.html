@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>QuietKeys · Ashh66</title>
+    <meta name="description" content="QuietKeys is a local-first encrypted desktop password manager for Windows and macOS, built with Tauri, Rust and TypeScript. It has not been independently audited." />
+    <meta name="theme-color" content="#090909" />
+    <script>
+      try {
+        var pref = localStorage.getItem("ashh66-theme");
+        var theme = pref === "light" ? "light" : pref === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : "dark";
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "light" ? "#f4f2ec" : "#090909");
+      } catch (e) {}
+    </script>
+    <meta name="robots" content="index,follow" />
+    <meta property="og:title" content="QuietKeys · Ashh66" />
+    <meta property="og:description" content="Local-first encrypted password manager. Tauri, Rust and TypeScript. Not independently audited." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ashh66.dev/projects/quietkeys/" />
+    <meta property="og:image" content="https://ashh66.dev/assets/projects/quietkeys/vault-dark.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://ashh66.dev/projects/quietkeys/" />
+    <link rel="icon" href="/assets/favicon.ico?v=6" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=6" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=6" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=6" />
+    <link rel="manifest" href="/assets/site.webmanifest" />
+    <link rel="stylesheet" href="/assets/site.css?v=8" />
+  </head>
+  <body>
+    <canvas class="field" id="field" aria-hidden="true"></canvas>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="word" href="/">Ashh66</a>
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="/#work" aria-current="page">Work</a>
+          <a href="/playground/">Playground</a>
+          <a href="/notes/" data-notes-link hidden>Notes</a>
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+        </nav>
+        <div class="nav-tools">
+          <button class="nav-kbd" type="button" data-open-palette aria-label="Open command palette">Ctrl K</button>
+          <button class="theme" type="button" data-theme-toggle aria-label="Switch to light theme"><span class="theme-orb" aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <div class="wrap">
+        <p class="kicker"><a href="/#work">Work</a> · Desktop</p>
+        <h1 class="page-title compact">QuietKeys</h1>
+        <p class="lede">A local-first encrypted password manager for Windows and macOS. The vault stays on the machine. There is no cloud account and the app makes no network requests.</p>
+        <p class="stack">Tauri 2 · Rust · React · TypeScript · Vite · v1.1</p>
+        <p class="link-row">
+          <a class="btn" href="https://github.com/Ashhhh66/quietkeys" rel="noopener noreferrer" target="_blank">GitHub</a>
+          <a class="btn btn-ghost" href="https://github.com/Ashhhh66/quietkeys/releases/tag/v1.1.0" rel="noopener noreferrer" target="_blank">Release v1.1.0</a>
+        </p>
+        <div class="gallery" data-gallery>
+          <button class="shot" type="button" data-src="/assets/projects/quietkeys/vault-dark.png" data-alt="QuietKeys vault, dark theme. Sample logins are listed and the selected password is hidden.">
+            <img src="/assets/projects/quietkeys/vault-dark.png" width="1440" height="940" alt="QuietKeys vault, dark theme. Sample logins are listed and the selected password is hidden." />
+          </button>
+          <div class="thumbs">
+            <button class="shot" type="button" data-src="/assets/projects/quietkeys/vault-light.png" data-alt="QuietKeys vault in the light theme."><img src="/assets/projects/quietkeys/vault-light.png" width="1440" height="940" alt="QuietKeys vault in the light theme." loading="lazy" /></button>
+            <button class="shot" type="button" data-src="/assets/projects/quietkeys/v1-1.png" data-alt="QuietKeys v1.1 release screen from the project repository."><img src="/assets/projects/quietkeys/v1-1.png" width="1200" height="630" alt="QuietKeys v1.1 release screen from the project repository." loading="lazy" /></button>
+          </div>
+        </div>
+        <div class="prose">
+          <h2>Overview</h2>
+          <p>QuietKeys is a portfolio and learning project. It has not been independently audited. The project readme asks people not to use it as their only store for passwords that matter. Release builds are not code-signed, so Windows and macOS warn the first time the app is opened. Installers and checksums are on the GitHub release.</p>
+          <h2>The problem</h2>
+          <p>A password manager that needs an account also needs a service to trust. QuietKeys keeps the encrypted vault in the local app data folder and does the cryptography in Rust, so the interface never holds the encryption key.</p>
+          <h2>Implemented functionality</h2>
+          <ul>
+            <li>Create a vault protected by a master password. The password is not stored. A wrong password fails decryption.</li>
+            <li>Add, edit, delete, and search logins. Passwords stay hidden and hide again after 30 seconds.</li>
+            <li>Unlock throttling after repeated wrong passwords, enforced in Rust.</li>
+            <li>Password and passphrase generator, strength meter, favourites, recent items, and sort.</li>
+            <li>Clipboard copy that clears itself and is excluded from clipboard history.</li>
+            <li>Auto-lock, change master password, encrypted export, and restore from a backup that is only kept if it still decrypts.</li>
+            <li>Atomic saves: write a temporary file, flush, then rename.</li>
+            <li>A command palette to find a login and copy its username or password.</li>
+            <li>Password history, recently deleted items kept for up to 30 days, and a local vault-health check for weak and reused passwords.</li>
+            <li>Dark and light themes. No downloaded website icons and no bundled network fonts.</li>
+          </ul>
+          <p>Key derivation is Argon2id. Encryption is XChaCha20-Poly1305 with a new nonce on every save. The file header is authenticated as associated data. The browser extension for autofill is still in progress.</p>
+          <h2>Architecture</h2>
+          <p>Tauri 2 is the shell. React, TypeScript, and Vite are the interface. Rust owns key derivation, encryption, the vault file, lock state, and throttling. The entry list sent to the interface contains titles, usernames, and URLs. A password is sent only when it is revealed, one at a time.</p>
+          <h2>Technical challenges</h2>
+          <ul>
+            <li>JavaScript strings in the webview cannot be reliably wiped. Rust-side secrets are wiped with zeroize. The project documents this instead of claiming the whole process is clean.</li>
+            <li>The unlock throttle lives in memory and resets when the app restarts. Argon2id is what protects a stolen vault file.</li>
+            <li>There is no password reset. A forgotten master password cannot open the vault.</li>
+            <li>The first save in 1.1 writes vault format version 2, which QuietKeys 1.0 cannot open. The upgrade keeps a one-time copy of the old file.</li>
+          </ul>
+          <h2>What I learned</h2>
+          <p>The useful boundary is where the secret lives. Keeping the key in Rust, and sending one revealed password at a time, is a clearer design than letting the interface hold the decrypted vault. The threat model also has to say what the app does not protect: malware on the machine, a weak master password, and an unlocked session.</p>
+          <h2>Status</h2>
+          <p>Version 1.1 is released for Windows and macOS. It is not independently audited, not code-signed, and the browser extension is unfinished.</p>
+        </div>
+      </div>
+    </main>
+    <footer class="colophon">
+      <div class="colophon-id">
+        <a class="word" href="/">Ashh66</a>
+        <span>South Yorkshire, United Kingdom</span>
+      </div>
+      <nav class="colophon-links" aria-label="Elsewhere">
+        <a href="https://github.com/Ashhhh66" rel="noopener noreferrer" target="_blank">GitHub</a>
+        <button type="button" data-copy>Ashh66.dev@gmail.com</button>
+      </nav>
+      <p class="avail"><span class="dot" aria-hidden="true"></span> Open to remote opportunities</p>
+      <p><time class="clock tip" id="uk-clock" tabindex="0" data-tip="Europe/London, which covers South Yorkshire.">UK —</time></p>
+    </footer>
+    <script type="module" src="/assets/site.js?v=5"></script>
+  </body>
+</html>

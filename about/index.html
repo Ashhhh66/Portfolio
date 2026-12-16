@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>About · Ashh66</title>
+    <meta
+      name="description"
+      content="Ashh66 is a self-taught software developer in South Yorkshire, building practical applications and learning through independent projects."
+    />
+    <meta name="theme-color" content="#090909" />
+    <script>
+      try {
+        var pref = localStorage.getItem("ashh66-theme");
+        var theme = pref === "light" ? "light" : pref === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : "dark";
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "light" ? "#f4f2ec" : "#090909");
+      } catch (e) {}
+    </script>
+    <meta name="robots" content="index,follow" />
+    <meta property="og:title" content="About · Ashh66" />
+    <meta property="og:description" content="Self-taught software developer in South Yorkshire, learning through independent projects." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ashh66.dev/about/" />
+    <meta property="og:image" content="https://ashh66.dev/assets/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://ashh66.dev/about/" />
+    <link rel="icon" href="/assets/favicon.ico?v=6" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=6" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=6" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=6" />
+    <link rel="manifest" href="/assets/site.webmanifest" />
+    <link rel="stylesheet" href="/assets/site.css?v=8" />
+  </head>
+  <body>
+    <canvas class="field" id="field" aria-hidden="true"></canvas>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="word" href="/">Ashh66</a>
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="/#work">Work</a>
+          <a href="/playground/">Playground</a>
+          <a href="/notes/" data-notes-link hidden>Notes</a>
+          <a href="/about/" aria-current="page">About</a>
+          <a href="/contact/">Contact</a>
+        </nav>
+        <div class="nav-tools">
+          <button class="nav-kbd" type="button" data-open-palette aria-label="Open command palette">Ctrl K</button>
+          <button class="theme" type="button" data-theme-toggle aria-label="Switch to light theme">
+            <span class="theme-orb" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <div class="wrap prose">
+        <p class="kicker">About</p>
+        <h1 class="page-title compact">Ashh66</h1>
+        <p class="role subrole">Software Developer</p>
+        <p>I'm a self-taught software developer based in the United Kingdom, building practical applications across web and desktop platforms. I'm interested in software architecture, developer tools, privacy-focused applications and creating reliable, well-designed software.</p>
+        <p>I am continuing to develop my programming knowledge through independent projects and practical learning. I use AI tools as part of that work. I still read the code, test the behaviour, and only describe what the software actually does.</p>
+        <p>I am based in South Yorkshire and open to remote software development opportunities.</p>
+        <h2>Technologies I have used</h2>
+        <p>These are technologies from my projects. They are not a claim of professional seniority or years of employment.</p>
+        <ul>
+          <li>TypeScript and JavaScript</li>
+          <li>Python</li>
+          <li>Rust</li>
+          <li>React</li>
+          <li>Tauri</li>
+          <li>SQLite</li>
+          <li>Node.js</li>
+          <li>Git and GitHub</li>
+        </ul>
+        <p class="link-row"><a class="btn" href="/#work">Explore projects</a> <a class="btn btn-ghost" href="/contact/">Contact</a></p>
+      </div>
+    </main>
+    <footer class="colophon">
+      <div class="colophon-id">
+        <a class="word" href="/">Ashh66</a>
+        <span>South Yorkshire, United Kingdom</span>
+      </div>
+      <nav class="colophon-links" aria-label="Elsewhere">
+        <a href="https://github.com/Ashhhh66" rel="noopener noreferrer" target="_blank">GitHub</a>
+        <button type="button" data-copy>Ashh66.dev@gmail.com</button>
+      </nav>
+      <p class="avail"><span class="dot" aria-hidden="true"></span> Open to remote opportunities</p>
+      <p><time class="clock tip" id="uk-clock" tabindex="0" data-tip="Europe/London, which covers South Yorkshire.">UK —</time></p>
+    </footer>
+    <script type="module" src="/assets/site.js?v=5"></script>
+  </body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>66-Harden · Ashh66</title>
+    <meta name="description" content="66-Harden is an open-source Windows privacy utility with a dry-run preview, a revert log, and telemetry settings that match the Windows edition." />
+    <meta name="theme-color" content="#090909" />
+    <script>
+      try {
+        var pref = localStorage.getItem("ashh66-theme");
+        var theme = pref === "light" ? "light" : pref === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : "dark";
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "light" ? "#f4f2ec" : "#090909");
+      } catch (e) {}
+    </script>
+    <meta name="robots" content="index,follow" />
+    <meta property="og:title" content="66-Harden · Ashh66" />
+    <meta property="og:description" content="Windows telemetry hardening with a dry-run preview and a per-change revert log." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ashh66.dev/projects/66-harden/" />
+    <meta property="og:image" content="https://ashh66.dev/assets/projects/66-harden/catalog.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://ashh66.dev/projects/66-harden/" />
+    <link rel="icon" href="/assets/favicon.ico?v=6" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=6" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=6" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=6" />
+    <link rel="manifest" href="/assets/site.webmanifest" />
+    <link rel="stylesheet" href="/assets/site.css?v=8" />
+  </head>
+  <body>
+    <canvas class="field" id="field" aria-hidden="true"></canvas>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="word" href="/">Ashh66</a>
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="/#work" aria-current="page">Work</a>
+          <a href="/playground/">Playground</a>
+          <a href="/notes/" data-notes-link hidden>Notes</a>
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+        </nav>
+        <div class="nav-tools">
+          <button class="nav-kbd" type="button" data-open-palette aria-label="Open command palette">Ctrl K</button>
+          <button class="theme" type="button" data-theme-toggle aria-label="Switch to light theme"><span class="theme-orb" aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <div class="wrap">
+        <p class="kicker"><a href="/#work">Work</a> · Developer tool</p>
+        <h1 class="page-title compact">66-Harden</h1>
+        <p class="lede">A Windows desktop utility for privacy and telemetry settings. It previews every change, writes a revert log, and does not pretend Home or Pro can turn diagnostic data fully off.</p>
+        <p class="stack">C# · WPF · .NET 8 · Windows 10 and 11 · MIT</p>
+        <p class="link-row">
+          <a class="btn" href="https://github.com/Ashhhh66/66-Harden" rel="noopener noreferrer" target="_blank">GitHub</a>
+        </p>
+        <div class="gallery" data-gallery>
+          <button class="shot" type="button" data-src="/assets/projects/66-harden/catalog.webp" data-alt="66-Harden catalog. Dry-run is checked, so Preview selected writes nothing.">
+            <img src="/assets/projects/66-harden/catalog.webp" width="1440" height="940" alt="66-Harden catalog. Dry-run is checked, so Preview selected writes nothing." />
+          </button>
+        </div>
+        <div class="prose">
+          <h2>Overview</h2>
+          <p>66-Harden is not affiliated with or endorsed by Microsoft. It applies a documented set of policy settings. It is not an official Windows tool.</p>
+          <h2>The problem</h2>
+          <p>Windows telemetry toggles do not mean the same thing on every edition. A tool that writes "off" on Home or Pro is claiming a setting those editions do not honor. 66-Harden detects the edition and keeps the value inside what that edition actually allows.</p>
+          <h2>Implemented functionality</h2>
+          <ul>
+            <li>Edition detection, then AllowTelemetry set to 0 only on Enterprise, Education, Server, and IoT Enterprise-class editions. Home and Pro floor at Required.</li>
+            <li>A selectable catalog covering diagnostic data, feedback, advertising ID, activity history, and a small set of optional startup items.</li>
+            <li>Dry-run, which prints the current and proposed values and does not write.</li>
+            <li>A restore point before apply, and a JSON revert log so a change can be undone.</li>
+            <li>A post-apply check of connectivity and critical services.</li>
+          </ul>
+          <p>Medium-risk items, including location and Xbox network services, start unchecked. Copilot, Recall, and Widgets removal are not in this version. Applying machine-wide policy needs administrator rights, and the app explains that before the UAC prompt.</p>
+          <h2>Architecture</h2>
+          <p>It is a WPF application on .NET 8. It starts as a normal user. After the explanation screen, Windows shows UAC and relaunches it elevated. Applied changes are recorded in <code>%ProgramData%\66Harden\applied-changes.json</code>.</p>
+          <h2>Technical challenges</h2>
+          <ul>
+            <li>The same registry value is not equally effective on every Windows edition, so the catalog has to say so in the value it writes.</li>
+            <li>A batch of policy changes needs a way back. The revert log covers the catalog. The restore point is the fallback when something outside that log goes wrong.</li>
+          </ul>
+          <h2>What I learned</h2>
+          <p>A settings tool is only as honest as its preview. Showing the current value, the proposed value, and the edition limit is more useful than a single "harden" button.</p>
+          <h2>Status</h2>
+          <p>Public on GitHub under the MIT license. The screen above is the catalog with dry-run left on. Use that preview, and keep the restore point, if you try it.</p>
+        </div>
+      </div>
+    </main>
+    <footer class="colophon">
+      <div class="colophon-id">
+        <a class="word" href="/">Ashh66</a>
+        <span>South Yorkshire, United Kingdom</span>
+      </div>
+      <nav class="colophon-links" aria-label="Elsewhere">
+        <a href="https://github.com/Ashhhh66" rel="noopener noreferrer" target="_blank">GitHub</a>
+        <button type="button" data-copy>Ashh66.dev@gmail.com</button>
+      </nav>
+      <p class="avail"><span class="dot" aria-hidden="true"></span> Open to remote opportunities</p>
+      <p><time class="clock tip" id="uk-clock" tabindex="0" data-tip="Europe/London, which covers South Yorkshire.">UK —</time></p>
+    </footer>
+    <script type="module" src="/assets/site.js?v=5"></script>
+  </body>
+</html>

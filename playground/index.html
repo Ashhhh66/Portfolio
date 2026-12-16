@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Playground · Ashh66</title>
+    <meta name="description" content="Small interactive experiments by Ashh66: easing, springs, CSS, colour contrast, a chart, and a JSON formatter." />
+    <meta name="theme-color" content="#090909" />
+    <script>
+      try {
+        var pref = localStorage.getItem("ashh66-theme");
+        var theme = pref === "light" ? "light" : pref === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : "dark";
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "light" ? "#f4f2ec" : "#090909");
+      } catch (e) {}
+    </script>
+    <meta name="robots" content="index,follow" />
+    <meta property="og:title" content="Playground · Ashh66" />
+    <meta property="og:description" content="Interactive experiments in easing, springs, CSS, contrast, charts and JSON." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ashh66.dev/playground/" />
+    <meta property="og:image" content="https://ashh66.dev/assets/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://ashh66.dev/playground/" />
+    <link rel="icon" href="/assets/favicon.ico?v=6" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=6" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=6" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=6" />
+    <link rel="manifest" href="/assets/site.webmanifest" />
+    <link rel="stylesheet" href="/assets/site.css?v=8" />
+  </head>
+  <body>
+    <canvas class="field" id="field" aria-hidden="true"></canvas>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="word" href="/">Ashh66</a>
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="/#work">Work</a>
+          <a href="/playground/" aria-current="page">Playground</a>
+          <a href="/notes/" data-notes-link hidden>Notes</a>
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+        </nav>
+        <div class="nav-tools">
+          <button class="nav-kbd" type="button" data-open-palette aria-label="Open command palette">Ctrl K</button>
+          <button class="theme" type="button" data-theme-toggle aria-label="Switch to light theme"><span class="theme-orb" aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <div class="wrap" id="labs">
+        <p class="kicker">Playground</p>
+        <h1 class="page-title compact">Experiments</h1>
+        <p class="lede">Interface behaviour you can try.</p>
+
+        <section class="lab" id="easing" data-lab="easing">
+          <header class="lab-head">
+            <h2>Easing</h2>
+            <p>Time, from 0 to 1, mapped to progress. The curve is that function.</p>
+          </header>
+          <div class="lab-stage easing-stage">
+            <div class="track" aria-hidden="true"><span class="ball"></span></div>
+            <svg class="curve" viewBox="0 0 320 140" role="img" aria-label="Easing curve">
+              <path d="" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+              <circle class="curve-dot" r="3.5" cx="16" cy="124"></circle>
+            </svg>
+            <p class="readout" data-readout>t 0.00 · progress 0.00</p>
+          </div>
+          <div class="controls">
+            <label>Curve
+              <span class="select">
+                <select aria-label="Easing curve">
+                  <option value="linear">Linear</option>
+                  <option value="easeIn">Ease in cubic</option>
+                  <option value="easeOut" selected>Ease out cubic</option>
+                  <option value="easeInOut">Ease in out cubic</option>
+                </select>
+              </span>
+            </label>
+            <button class="btn" type="button" data-play>Replay</button>
+            <button class="btn btn-ghost" type="button" data-reset>Reset</button>
+          </div>
+        </section>
+
+        <section class="lab" id="spring" data-lab="spring">
+          <header class="lab-head">
+            <h2>Spring</h2>
+            <p>Each frame adds force divided by mass to velocity, then velocity to position.</p>
+          </header>
+          <div class="lab-stage">
+            <div class="spring-stage" aria-hidden="true"><span class="spring-dot"></span></div>
+            <p class="readout" data-readout>position 0.00</p>
+          </div>
+          <div class="controls">
+            <label>Mass <output id="mass-out" for="spring-mass">1</output>
+              <input id="spring-mass" data-mass type="range" min="0.4" max="4" step="0.1" value="1" aria-valuemin="0.4" aria-valuemax="4" aria-valuenow="1" />
+            </label>
+            <label>Stiffness <output id="stiff-out" for="spring-stiff">120</output>
+              <input id="spring-stiff" data-stiffness type="range" min="20" max="320" step="1" value="120" />
+            </label>
+            <label>Damping <output id="damp-out" for="spring-damp">12</output>
+              <input id="spring-damp" data-damping type="range" min="1" max="40" step="1" value="12" />
+            </label>
+            <button class="btn" type="button" data-spring-go>Move</button>
+            <button class="btn btn-ghost" type="button" data-reset>Reset</button>
+          </div>
+        </section>
+
+        <section class="lab" id="css" data-lab="css">
+          <header class="lab-head">
+            <h2>CSS specimen</h2>
+            <p>Padding, tracking, and state on one component.</p>
+          </header>
+          <div class="lab-stage">
+            <span class="specimen">Specimen</span>
+          </div>
+          <div class="controls">
+            <label>Padding <output data-pad-out for="pad">14px</output>
+              <input id="pad" data-pad type="range" min="8" max="28" step="1" value="14" />
+            </label>
+            <label>Tracking <output data-track-out for="track">0em</output>
+              <input id="track" data-track type="range" min="-0.04" max="0.16" step="0.01" value="0" />
+            </label>
+            <label>State
+              <span class="select">
+                <select data-state aria-label="Specimen state">
+                  <option value="rest">Rest</option>
+                  <option value="hover">Hover</option>
+                  <option value="focus">Focus</option>
+                  <option value="active">Active</option>
+                </select>
+              </span>
+            </label>
+            <button class="btn btn-ghost" type="button" data-reset>Reset</button>
+          </div>
+        </section>
+
+        <section class="lab" id="colour" data-lab="colour">
+          <header class="lab-head">
+            <h2>Contrast</h2>
+            <p>Relative luminance of two colours. AA is 4.5:1. AAA is 7:1.</p>
+          </header>
+          <div class="lab-stage">
+            <div class="swatch">
+              <span>Sample</span>
+              <p data-ratio>21.00 : 1 · AAA</p>
+            </div>
+          </div>
+          <div class="controls">
+            <label>Background <input data-bg type="color" value="#090909" aria-label="Background colour" /></label>
+            <label>Text <input data-fg type="color" value="#f3f3ef" aria-label="Text colour" /></label>
+            <button class="btn btn-ghost" type="button" data-reset>Reset</button>
+            <button class="btn btn-ghost" type="button" data-theme-toggle>Toggle theme</button>
+          </div>
+        </section>
+
+        <section class="lab" id="chart" data-lab="chart">
+          <header class="lab-head">
+            <h2>Project counts</h2>
+            <p>Featured projects in each category. Length is the count relative to the largest.</p>
+          </header>
+          <div class="lab-stage">
+            <div class="bars"></div>
+            <p class="readout" data-chart-note>Choose a category.</p>
+          </div>
+        </section>
+
+        <section class="lab lab-wide" id="json" data-lab="json">
+          <header class="lab-head">
+            <h2>JSON</h2>
+            <p>Parsed, then printed with indentation. Invalid text shows the parser error. Nothing is executed.</p>
+          </header>
+          <div class="lab-stage json-stage">
+            <div class="json-grid">
+              <label class="sr-only" for="json-input">JSON input</label>
+              <textarea id="json-input" spellcheck="false">{
+  "name": "Ashh66",
+  "openTo": "remote"
+}</textarea>
+              <pre aria-live="polite">Format to validate.</pre>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="btn" type="button" data-format>Format</button>
+            <button class="btn btn-ghost" type="button" data-reset>Reset</button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="colophon">
+      <div class="colophon-id">
+        <a class="word" href="/">Ashh66</a>
+        <span>South Yorkshire, United Kingdom</span>
+      </div>
+      <nav class="colophon-links" aria-label="Elsewhere">
+        <a href="https://github.com/Ashhhh66" rel="noopener noreferrer" target="_blank">GitHub</a>
+        <button type="button" data-copy>Ashh66.dev@gmail.com</button>
+      </nav>
+      <p class="avail"><span class="dot" aria-hidden="true"></span> Open to remote opportunities</p>
+      <p><time class="clock tip" id="uk-clock" tabindex="0" data-tip="Europe/London, which covers South Yorkshire.">UK —</time></p>
+    </footer>
+    <script type="module" src="/assets/site.js?v=5"></script>
+  </body>
+</html>

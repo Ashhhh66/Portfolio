@@ -27,10 +27,9 @@ jobs:
 
       - name: Assemble site
         run: |
-          mkdir -p _site/assets _site/66-tool
+          mkdir -p _site
           cp index.html 404.html CNAME sitemap.xml robots.txt _site/
-          cp 66-tool/index.html _site/66-tool/
-          cp -R assets/. _site/assets/
+          cp -R assets about contact projects playground notes 66-tool _site/
           touch _site/.nojekyll
 
       - name: Setup Pages

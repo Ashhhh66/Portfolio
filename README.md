@@ -1,10 +1,9 @@
 # Ashh66
 
-Personal site for **Ashh66** — software engineer in London, security-minded.
+Personal site for **Ashh66**, a software developer in South Yorkshire. Open to remote opportunities.
 
-- One-screen homepage at [ashh66.dev](https://ashh66.dev/)
-- Things: Ledgio (in progress), [quietkeys](https://github.com/Ashhhh66/quietkeys), [66-Tool](https://github.com/Ashhhh66/66-Tool), [66-Harden](https://github.com/Ashhhh66/66-Harden), [Port Scanner](https://github.com/Ashhhh66/Port-Scanner), and [Hash Checker](https://github.com/Ashhhh66/Hash-Checker)
-- Elsewhere follows the GitHub profile: GitHub, Discord, and email
-- Deployed with `.github/workflows/pages.yml` on push to `main`
+- Live domain: [ashh66.dev](https://ashh66.dev/)
+- This working copy is the local redesign. It is not deployed until that is explicitly approved.
+- GitHub Pages still deploys from `main` through `.github/workflows/pages.yml`.
 
-Live: [ashh66.dev](https://ashh66.dev/)
+Featured work: AXIS, QuietKeys, 66-Tool, and 66-Harden. Smaller public utilities: Hash Checker and Port Scanner.

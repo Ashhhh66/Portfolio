@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://ashh66.dev/</loc>
-  </url>
-  <url>
-    <loc>https://ashh66.dev/66-tool/</loc>
-  </url>
+  <url><loc>https://ashh66.dev/</loc></url>
+  <url><loc>https://ashh66.dev/playground/</loc></url>
+  <url><loc>https://ashh66.dev/notes/</loc></url>
+  <url><loc>https://ashh66.dev/about/</loc></url>
+  <url><loc>https://ashh66.dev/contact/</loc></url>
+  <url><loc>https://ashh66.dev/projects/axis/</loc></url>
+  <url><loc>https://ashh66.dev/projects/quietkeys/</loc></url>
+  <url><loc>https://ashh66.dev/projects/66-tool/</loc></url>
+  <url><loc>https://ashh66.dev/projects/66-harden/</loc></url>
 </urlset>

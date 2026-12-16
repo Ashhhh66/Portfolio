@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>66-Tool · Ashh66</title>
+    <meta name="description" content="66-Tool is a free, MIT-licensed Python toolkit for Windows privacy hygiene. It scrubs metadata, shreds your files, and checks your own machine." />
+    <meta name="theme-color" content="#090909" />
+    <script>
+      try {
+        var pref = localStorage.getItem("ashh66-theme");
+        var theme = pref === "light" ? "light" : pref === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : "dark";
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "light" ? "#f4f2ec" : "#090909");
+      } catch (e) {}
+    </script>
+    <meta name="robots" content="index,follow" />
+    <meta property="og:title" content="66-Tool · Ashh66" />
+    <meta property="og:description" content="Free Python privacy toolkit for Windows. MIT licensed. Source and download on GitHub." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ashh66.dev/projects/66-tool/" />
+    <meta property="og:image" content="https://ashh66.dev/assets/projects/66-tool/menu.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://ashh66.dev/projects/66-tool/" />
+    <link rel="icon" href="/assets/favicon.ico?v=6" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=6" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=6" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=6" />
+    <link rel="manifest" href="/assets/site.webmanifest" />
+    <link rel="stylesheet" href="/assets/site.css?v=8" />
+  </head>
+  <body>
+    <canvas class="field" id="field" aria-hidden="true"></canvas>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="word" href="/">Ashh66</a>
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="/#work" aria-current="page">Work</a>
+          <a href="/playground/">Playground</a>
+          <a href="/notes/" data-notes-link hidden>Notes</a>
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+        </nav>
+        <div class="nav-tools">
+          <button class="nav-kbd" type="button" data-open-palette aria-label="Open command palette">Ctrl K</button>
+          <button class="theme" type="button" data-theme-toggle aria-label="Switch to light theme"><span class="theme-orb" aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </header>
+    <main id="content" class="page">
+      <div class="wrap">
+        <p class="kicker"><a href="/#work">Work</a> · Developer tool</p>
+        <h1 class="page-title compact">66-Tool</h1>
+        <p class="lede">A Python privacy and system utility toolkit for Windows. It is a command menu, not a graphical app. The source is MIT licensed and free.</p>
+        <p class="stack">Python 3.11+ · Windows · MIT</p>
+        <p class="link-row">
+          <a class="btn" href="https://github.com/Ashhhh66/66-Tool" rel="noopener noreferrer" target="_blank">GitHub</a>
+        </p>
+        <div class="gallery" data-gallery>
+          <button class="shot" type="button" data-src="/assets/projects/66-tool/menu.webp" data-alt="66-Tool command menu, page 1 of 2, with dry-run on.">
+            <img src="/assets/projects/66-tool/menu.webp" width="1440" height="940" alt="66-Tool command menu, page 1 of 2, with dry-run on." />
+          </button>
+          <div class="thumbs">
+            <button class="shot" type="button" data-src="/assets/projects/66-tool/menu-page-2.webp" data-alt="66-Tool command menu, page 2 of 2, listing the remaining utilities with dry-run on.">
+              <img src="/assets/projects/66-tool/menu-page-2.webp" width="1440" height="940" alt="66-Tool command menu, page 2 of 2, listing the remaining utilities with dry-run on." loading="lazy" />
+            </button>
+          </div>
+        </div>
+        <div class="prose">
+          <h2>Overview</h2>
+          <p>66-Tool works on files and checks that belong to the person running it: their metadata, their files, a breach lookup for an email they type, and one URL they paste. It is not an exploit kit. There is no network scanning, packet sniffing, or remote access in this toolkit.</p>
+          <h2>The problem</h2>
+          <p>Privacy chores on Windows are scattered across separate scripts and websites. 66-Tool puts the ones I actually use into one local menu, with a confirmation step before anything destructive.</p>
+          <h2>Implemented functionality</h2>
+          <ul>
+            <li>Strip EXIF from JPEG and PNG files, and document metadata from PDFs, writing scrubbed copies unless overwrite is confirmed.</li>
+            <li>Show this machine's public IP, DNS servers, and VPN-like adapter names.</li>
+            <li>Overwrite and delete files after confirmation, including a dry-run that lists targets and stops.</li>
+            <li>Generate passwords and diceware-style phrases with an entropy estimate.</li>
+            <li>Hash a file and compare it with a hash you paste.</li>
+            <li>Check one email against a public breach API, and check a password with Have I Been Pwned k-anonymity so the password stays on the PC. Only a five-character hash prefix is sent.</li>
+            <li>Inspect one pasted URL, a saved email file, or a download's file type without executing it.</li>
+            <li>Read-only snapshots of BitLocker, Microsoft Defender, the firewall, startup entries, and camera, microphone, and location consent.</li>
+          </ul>
+          <p>Shredding, history deletion, startup changes, and browser-data deletion all default to No. The repository readme lists the full menu.</p>
+          <h2>Architecture</h2>
+          <p>The panel is a Python command-line menu launched from <code>Launch-66-Tool.cmd</code> or <code>python main.py</code>. A number runs one tool. A separate <code>66-tool</code> command in the repo does public DNS, WHOIS, header, and certificate lookups and does not need extra packages. Configuration lives in a local YAML file that is created from an example and is not committed.</p>
+          <h2>Technical challenges</h2>
+          <ul>
+            <li>Destructive tools have to show what they will change and wait for a yes. Dry-run is the way to preview shred, clean, and startup changes.</li>
+            <li>A password check should not upload the password. The k-anonymity lookup sends a short hash prefix and compares the rest locally.</li>
+          </ul>
+          <h2>What I learned</h2>
+          <p>A toolkit like this is mostly a set of boundaries: which files it may touch, which network calls are one deliberate lookup, and which actions must print a plan before they write anything.</p>
+          <h2>Status</h2>
+          <p>Public on GitHub under the MIT license. There is no paid download. The menu above is the command list with dry-run on, so shred, clean, and the other destructive tools only preview.</p>
+        </div>
+      </div>
+    </main>
+    <footer class="colophon">
+      <div class="colophon-id">
+        <a class="word" href="/">Ashh66</a>
+        <span>South Yorkshire, United Kingdom</span>
+      </div>
+      <nav class="colophon-links" aria-label="Elsewhere">
+        <a href="https://github.com/Ashhhh66" rel="noopener noreferrer" target="_blank">GitHub</a>
+        <button type="button" data-copy>Ashh66.dev@gmail.com</button>
+      </nav>
+      <p class="avail"><span class="dot" aria-hidden="true"></span> Open to remote opportunities</p>
+      <p><time class="clock tip" id="uk-clock" tabindex="0" data-tip="Europe/London, which covers South Yorkshire.">UK —</time></p>
+    </footer>
+    <script type="module" src="/assets/site.js?v=5"></script>
+  </body>
+</html>
